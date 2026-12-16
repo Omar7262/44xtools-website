@@ -244,17 +244,20 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</main><!-- #inner-wrap -->
 	<section class="xt-newsletter-cta" aria-label="Newsletter signup">
 		<style>
-		.xt-newsletter-cta{max-width:1100px;margin:28px auto 0;padding:0 20px}
+		.xt-newsletter-cta{max-width:1100px;margin:56px auto 24px;padding:0 20px}
 		.xt-newsletter-cta .xt-nl-box{position:relative;border-radius:16px;padding:2px;overflow:hidden;background:#eaf6ff}
 		.xt-newsletter-cta .xt-nl-box:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,#38BDF8,#0ea5e9,#7dd3fc,#bae6fd,#38BDF8);animation:xtNlSpin 6s linear infinite}
-		.xt-newsletter-cta .xt-nl-inner{position:relative;display:flex;gap:18px;align-items:center;justify-content:space-between;padding:22px 26px;border-radius:14px;background:linear-gradient(135deg,#f7fcff,#eef8ff)}
+		.xt-newsletter-cta .xt-nl-inner{position:relative;display:flex;gap:18px;align-items:center;justify-content:space-between;padding:24px 26px;border-radius:14px;background:linear-gradient(135deg,#f7fcff,#eef8ff)}
 		.xt-newsletter-cta .xt-nl-kicker{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0ea5e9}
 		.xt-newsletter-cta h2{margin:0 0 4px;font-size:24px;line-height:1.25;color:#0a1f41}
 		.xt-newsletter-cta p{margin:0;font-size:14px;color:#5b6676}
-		.xt-newsletter-cta .xt-nl-btn{display:inline-block;flex:none;padding:13px 22px;border-radius:10px;background:#38BDF8;color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 24px rgba(56,189,248,.35);transition:transform .12s,box-shadow .12s;white-space:nowrap}
+		.xt-newsletter-cta .xt-nl-form{display:flex;gap:10px;align-items:center;flex:none}
+		.xt-newsletter-cta .xt-nl-input{width:260px;max-width:100%;padding:13px 14px;border:1px solid #cfe8f7;border-radius:10px;font-size:15px;background:#fff;color:#0a1f41;outline:none}
+		.xt-newsletter-cta .xt-nl-input:focus{border-color:#38BDF8;box-shadow:0 0 0 3px rgba(56,189,248,.18)}
+		.xt-newsletter-cta .xt-nl-btn{display:inline-block;flex:none;padding:13px 22px;border:0;border-radius:10px;background:#38BDF8;color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 24px rgba(56,189,248,.35);transition:transform .12s,box-shadow .12s;white-space:nowrap;cursor:pointer}
 		.xt-newsletter-cta .xt-nl-btn:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(56,189,248,.42);color:#fff}
 		@keyframes xtNlSpin{to{transform:rotate(360deg)}}
-		@media (max-width:767px){.xt-newsletter-cta .xt-nl-inner{flex-direction:column;align-items:flex-start;padding:20px}.xt-newsletter-cta h2{font-size:20px}}
+		@media (max-width:767px){.xt-newsletter-cta{margin:40px auto 16px}.xt-newsletter-cta .xt-nl-inner{flex-direction:column;align-items:flex-start;padding:20px}.xt-newsletter-cta .xt-nl-form{width:100%;flex-direction:column;align-items:stretch}.xt-newsletter-cta .xt-nl-input{width:100%}.xt-newsletter-cta h2{font-size:20px}}
 		@media (prefers-reduced-motion:reduce){.xt-newsletter-cta .xt-nl-box:before{animation:none}}
 		</style>
 		<div class="xt-nl-box"><div class="xt-nl-inner">
@@ -263,7 +266,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 				<h2>Get the best tools in your inbox</h2>
 				<p>One short email a week with new tools, honest reviews, and practical tips. Free, no spam.</p>
 			</div>
-			<a class="xt-nl-btn" href="#newsletter-signup">Sign up free</a>
+			<form class="xt-nl-form" onsubmit="event.preventDefault();var m=document.getElementById('kb-newsletter-modal');var i=document.getElementById('kb-nl-email');if(i)i.value=this.querySelector('.xt-nl-input').value;var t=document.querySelector('a[href=&quot;#newsletter-signup&quot;].header-button')||document.querySelector('a[href=&quot;#newsletter-signup&quot;]');if(t){t.click();}else if(m){m.classList.add('is-open');m.setAttribute('aria-hidden','false');document.body.classList.add('kb-newsletter-open');if(i){i.focus();}}">
+				<input class="xt-nl-input" type="email" name="email" placeholder="Enter your email" aria-label="Email address" required>
+				<button class="xt-nl-btn" type="submit">Sign up for free</button>
+			</form>
 		</div></div>
 	</section>	<footer id="colophon" class="site-footer" role="contentinfo">
 	<div class="site-footer-wrap">

@@ -569,26 +569,21 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 				setStatus( 'error', 'Please fill in your name, a valid email and a message.' );
 				return;
 			}
-			if ( ! window.KB_NEWSLETTER_KEY ) {
-				setStatus( 'error', 'Contact form is not configured yet. Please try again later.' );
-				return;
-			}
 			setStatus( 'loading', 'Sending your message\u2026' );
 			submit.disabled = true;
-			fetch( 'https://api.web3forms.com/submit', {
+			fetch( 'https://formsubmit.co/ajax/ghostfreak3344@gmail.com', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
 				body: JSON.stringify( {
-					access_key: window.KB_NEWSLETTER_KEY,
 					name: name,
 					email: email,
 					subject: 'New contact message - 44xtools',
-					from_name: name,
 					message: 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message,
-					botcheck: ''
+					_template: 'table',
+					_captcha: 'false'
 				} )
 			} ).then( function ( res ) { return res.json(); } ).then( function ( data ) {
-				if ( data && data.success ) {
+				if ( data && ( data.success === true || data.success === 'true' || data.status === 'success' ) ) {
 					form.reset();
 					setStatus( 'success', 'Thanks! Your message has been sent.' );
 				} else {

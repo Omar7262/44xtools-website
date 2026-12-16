@@ -535,5 +535,72 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 		} );
 	} )();
 	</script>
+	<style id="xt-contact-css">
+	.xt-contact-status{margin-top:14px;font-size:14px;line-height:1.5;display:none}
+	.xt-contact-status.is-loading,.xt-contact-status.is-error,.xt-contact-status.is-success{display:block}
+	.xt-contact-status.is-loading{color:#0284c7}
+	.xt-contact-status.is-error{color:#d64545}
+	.xt-contact-status.is-success{color:#14915b;font-weight:600}
+	</style>
+	<script>
+	(function () {
+		var form = document.querySelector( '.kb-form-wrap .kb-form' );
+		if ( ! form ) { return; }
+		var status = document.createElement( 'div' );
+		status.className = 'xt-contact-status';
+		status.setAttribute( 'role', 'status' );
+		status.setAttribute( 'aria-live', 'polite' );
+		form.parentNode.appendChild( status );
+		var submit = form.querySelector( '.kb-forms-submit' );
+		function setStatus( type, message ) {
+			status.className = 'xt-contact-status is-' + type;
+			status.textContent = message;
+		}
+		document.addEventListener( 'submit', function ( e ) {
+			if ( e.target !== form ) { return; }
+			e.preventDefault();
+			e.stopImmediatePropagation();
+			var name = form.querySelector( '[name="kb_field_0"]' ).value.trim();
+			var email = form.querySelector( '[name="kb_field_1"]' ).value.trim();
+			var message = form.querySelector( '[name="kb_field_2"]' ).value.trim();
+			var honeypot = form.querySelector( '[name="_kb_verify_email"]' );
+			if ( honeypot && honeypot.value ) { return; }
+			if ( ! name || ! /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test( email ) || ! message ) {
+				setStatus( 'error', 'Please fill in your name, a valid email and a message.' );
+				return;
+			}
+			if ( ! window.KB_NEWSLETTER_KEY ) {
+				setStatus( 'error', 'Contact form is not configured yet. Please try again later.' );
+				return;
+			}
+			setStatus( 'loading', 'Sending your message\u2026' );
+			submit.disabled = true;
+			fetch( 'https://api.web3forms.com/submit', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+				body: JSON.stringify( {
+					access_key: window.KB_NEWSLETTER_KEY,
+					name: name,
+					email: email,
+					subject: 'New contact message - 44xtools',
+					from_name: name,
+					message: 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message,
+					botcheck: ''
+				} )
+			} ).then( function ( res ) { return res.json(); } ).then( function ( data ) {
+				if ( data && data.success ) {
+					form.reset();
+					setStatus( 'success', 'Thanks! Your message has been sent.' );
+				} else {
+					throw new Error( ( data && data.message ) || 'Submission failed' );
+				}
+			} ).catch( function () {
+				setStatus( 'error', 'Something went wrong. Please try again.' );
+			} ).finally( function () {
+				submit.disabled = false;
+			} );
+		}, true );
+	} )();
+	</script>
 	</body>
 </html>

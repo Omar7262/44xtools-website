@@ -552,6 +552,12 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 		status.setAttribute( 'aria-live', 'polite' );
 		form.parentNode.appendChild( status );
 		var submit = form.querySelector( '.kb-forms-submit' );
+		var googleFormAction = 'https://docs.google.com/forms/d/e/1FAIpQLSfRnlcXXTNR7QNX8ElswTQPRUsGdlNM18vor991CkSOMTo20Q/formResponse';
+		var googleFormFields = {
+			name: 'entry.104982476',
+			email: 'entry.1618554025',
+			message: 'entry.1592117254'
+		};
 		function setStatus( type, message ) {
 			status.className = 'xt-contact-status is-' + type;
 			status.textContent = message;
@@ -571,27 +577,47 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 			}
 			setStatus( 'loading', 'Sending your message\u2026' );
 			submit.disabled = true;
-			fetch( '/api/contact', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-				body: JSON.stringify( {
-					name: name,
-					email: email,
-					message: message,
-					botcheck: honeypot ? honeypot.value : ''
-				} )
-			} ).then( function ( res ) { return res.json(); } ).then( function ( data ) {
-				if ( data && data.success === true ) {
-					form.reset();
-					setStatus( 'success', 'Thanks! Your message has been sent.' );
-				} else {
-					throw new Error( ( data && data.message ) || 'Submission failed' );
-				}
-			} ).catch( function () {
-				setStatus( 'error', 'Something went wrong. Please try again.' );
-			} ).finally( function () {
+			var iframeName = 'xt-contact-' + Date.now();
+			var finished = false;
+			var googleForm;
+			function finish() {
+				if ( finished ) { return; }
+				finished = true;
+				if ( googleForm && googleForm.parentNode ) { googleForm.parentNode.removeChild( googleForm ); }
+				if ( iframe.parentNode ) { iframe.parentNode.removeChild( iframe ); }
+				form.reset();
+				setStatus( 'success', 'Thanks! Your message has been sent.' );
 				submit.disabled = false;
+			}
+			var iframe = document.createElement( 'iframe' );
+			iframe.name = iframeName;
+			iframe.style.display = 'none';
+			iframe.addEventListener( 'load', function () {
+				try {
+					if ( iframe.contentWindow.location.href === 'about:blank' ) { return; }
+				} catch ( error ) {}
+				finish();
 			} );
+			document.body.appendChild( iframe );
+			googleForm = document.createElement( 'form' );
+			googleForm.method = 'POST';
+			googleForm.action = googleFormAction;
+			googleForm.target = iframeName;
+			googleForm.style.display = 'none';
+			[
+				[ googleFormFields.name, name ],
+				[ googleFormFields.email, email ],
+				[ googleFormFields.message, message ]
+			].forEach( function ( pair ) {
+				var input = document.createElement( 'input' );
+				input.type = 'hidden';
+				input.name = pair[ 0 ];
+				input.value = pair[ 1 ];
+				googleForm.appendChild( input );
+			} );
+			document.body.appendChild( googleForm );
+			setTimeout( finish, 8000 );
+			googleForm.submit();
 		}, true );
 	} )();
 	</script>

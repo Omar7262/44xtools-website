@@ -49,6 +49,17 @@ echo \$p->is_export_active()?'active':'done';
   $files=Get-ChildItem $stage -Recurse -File | Where-Object { $_.Extension -in '.html','.css','.js','.xml','.json','.txt','.webmanifest' }
   foreach($f in $files){ $c=[IO.File]::ReadAllText($f.FullName); $n=$c.Replace('http:\/\/10xtools.local','').Replace('https:\/\/10xtools.local','').Replace('http://10xtools.local','').Replace('https://10xtools.local',''); if($n -ne $c){ [IO.File]::WriteAllText($f.FullName,$n,[Text.Encoding]::UTF8) } }
   robocopy $stage $repo /MIR /XD .git /XF .DS_Store publish.log .publish.lock /R:1 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null
+  $strictUtf8 = [Text.UTF8Encoding]::new($false,$true)
+  $textExt = '.html','.css','.js','.json','.xml','.txt','.webmanifest'
+  Get-ChildItem $repo -Recurse -File | Where-Object { $_.Extension -in $textExt -and $_.FullName -notlike '*\.git\*' } | ForEach-Object {
+    $bytes = [IO.File]::ReadAllBytes($_.FullName)
+    try { $strictUtf8.GetString($bytes) | Out-Null }
+    catch {
+      $text = [Text.Encoding]::GetEncoding(1252).GetString($bytes)
+      [IO.File]::WriteAllText($_.FullName,$text,[Text.UTF8Encoding]::new($false))
+      Log "normalized encoding: $($_.FullName)"
+    }
+  }
   git -C $repo add -A
   $st = git -C $repo status --porcelain
   if([string]::IsNullOrWhiteSpace($st)){ Log "no changes"; exit 0 }

@@ -571,19 +571,17 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 			}
 			setStatus( 'loading', 'Sending your message\u2026' );
 			submit.disabled = true;
-			fetch( 'https://formsubmit.co/ajax/ghostfreak3344@gmail.com', {
+			fetch( '/api/contact', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
 				body: JSON.stringify( {
 					name: name,
 					email: email,
-					subject: 'New contact message - 44xtools',
-					message: 'Name: ' + name + '\nEmail: ' + email + '\n\n' + message,
-					_template: 'table',
-					_captcha: 'false'
+					message: message,
+					botcheck: honeypot ? honeypot.value : ''
 				} )
 			} ).then( function ( res ) { return res.json(); } ).then( function ( data ) {
-				if ( data && ( data.success === true || data.success === 'true' || data.status === 'success' ) ) {
+				if ( data && data.success === true ) {
 					form.reset();
 					setStatus( 'success', 'Thanks! Your message has been sent.' );
 				} else {

@@ -464,7 +464,30 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 			</div>
 </div><!-- #primary -->
 	</main><!-- #inner-wrap -->
-	<footer id="colophon" class="site-footer" role="contentinfo">
+	<section class="xt-newsletter-cta" aria-label="Newsletter signup">
+		<style>
+		.xt-newsletter-cta{max-width:1100px;margin:28px auto 0;padding:0 20px}
+		.xt-newsletter-cta .xt-nl-box{position:relative;border-radius:16px;padding:2px;overflow:hidden;background:#eaf6ff}
+		.xt-newsletter-cta .xt-nl-box:before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,#38BDF8,#0ea5e9,#7dd3fc,#bae6fd,#38BDF8);animation:xtNlSpin 6s linear infinite}
+		.xt-newsletter-cta .xt-nl-inner{position:relative;display:flex;gap:18px;align-items:center;justify-content:space-between;padding:22px 26px;border-radius:14px;background:linear-gradient(135deg,#f7fcff,#eef8ff)}
+		.xt-newsletter-cta .xt-nl-kicker{margin:0 0 4px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0ea5e9}
+		.xt-newsletter-cta h2{margin:0 0 4px;font-size:24px;line-height:1.25;color:#0a1f41}
+		.xt-newsletter-cta p{margin:0;font-size:14px;color:#5b6676}
+		.xt-newsletter-cta .xt-nl-btn{display:inline-block;flex:none;padding:13px 22px;border-radius:10px;background:#38BDF8;color:#fff;font-weight:700;font-size:15px;text-decoration:none;box-shadow:0 10px 24px rgba(56,189,248,.35);transition:transform .12s,box-shadow .12s;white-space:nowrap}
+		.xt-newsletter-cta .xt-nl-btn:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(56,189,248,.42);color:#fff}
+		@keyframes xtNlSpin{to{transform:rotate(360deg)}}
+		@media (max-width:767px){.xt-newsletter-cta .xt-nl-inner{flex-direction:column;align-items:flex-start;padding:20px}.xt-newsletter-cta h2{font-size:20px}}
+		@media (prefers-reduced-motion:reduce){.xt-newsletter-cta .xt-nl-box:before{animation:none}}
+		</style>
+		<div class="xt-nl-box"><div class="xt-nl-inner">
+			<div>
+				<p class="xt-nl-kicker">Newsletter</p>
+				<h2>Get the best tools in your inbox</h2>
+				<p>One short email a week with new tools, honest reviews, and practical tips. Free, no spam.</p>
+			</div>
+			<a class="xt-nl-btn" href="#newsletter-signup">Sign up free</a>
+		</div></div>
+	</section>	<footer id="colophon" class="site-footer" role="contentinfo">
 	<div class="site-footer-wrap">
 		<div class="site-top-footer-wrap site-footer-row-container site-footer-focus-item site-footer-row-layout-standard site-footer-row-tablet-layout-default site-footer-row-mobile-layout-default" data-section="kadence_customizer_footer_top">
 	<div class="site-footer-row-container-inner">

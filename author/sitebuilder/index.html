@@ -77,9 +77,11 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   top: 12px;
   right: 12px;
   z-index: 999999;
-  min-width: 58px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   height: 34px;
-  padding: 0 12px;
+  padding: 0 11px;
   border: 1px solid rgba(10, 31, 65, 0.25);
   border-radius: 999px;
   background: #ffffff;
@@ -89,18 +91,48 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   box-shadow: 0 2px 10px rgba(10, 31, 65, 0.14);
 }
 
+.xt44-switch {
+  position: relative;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 16px;
+  border-radius: 999px;
+  background: #cbd5e1;
+  transition: background 0.2s ease;
+}
+
+.xt44-switch-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(10, 31, 65, 0.3);
+  transition: transform 0.2s ease;
+}
+
 html[data-theme="dark"] .theme-toggle-44xtools {
   background: #111c2e;
   color: #f1f5f9;
   border-color: rgba(203, 213, 225, 0.35);
 }
 
+html[data-theme="dark"] .xt44-switch {
+  background: #0b57d0;
+}
+
+html[data-theme="dark"] .xt44-switch-knob {
+  transform: translateX(12px);
+}
+
 @media (max-width: 767px) {
   .theme-toggle-44xtools {
-    top: 74px;
-    right: 10px;
+    top: 12px;
+    right: 88px;
     height: 32px;
-    min-width: 54px;
+    padding: 0 9px;
   }
 }
 
@@ -219,6 +251,8 @@ html[data-theme="dark"] body.page-id-2664 .entry-content .wp-block-heading {
 </head>
 
 <body class="archive author author-sitebuilder author-2 wp-custom-logo wp-embed-responsive wp-theme-kadence hfeed footer-on-bottom hide-focus-outline link-style-standard content-title-style-above content-width-normal content-style-boxed content-vertical-padding-show non-transparent-header mobile-non-transparent-header">
+<button type="button" class="theme-toggle-44xtools" aria-label="Switch to dark mode" aria-pressed="false"><span class="xt44-switch" aria-hidden="true"><span class="xt44-switch-knob"></span></span><span class="xt44-theme-label">Dark</span></button>
+
 <div id="wrapper" class="site wp-site-blocks">
 			<a class="skip-link screen-reader-text scroll-ignore" href="#main">Skip to content</a>
 		<header id="masthead" class="site-header" role="banner" itemtype="https://schema.org/WPHeader" itemscope>
@@ -607,11 +641,13 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
     btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'theme-toggle-44xtools';
+    btn.innerHTML = '<span class="xt44-switch" aria-hidden="true"><span class="xt44-switch-knob"></span></span><span class="xt44-theme-label">Dark</span>';
     document.body.appendChild(btn);
   }
+  var label = btn.querySelector('.xt44-theme-label') || btn;
   function apply(theme) {
     document.documentElement.setAttribute('data-theme', theme);
-    btn.textContent = theme === 'dark' ? 'Light' : 'Dark';
+    label.textContent = theme === 'dark' ? 'Light' : 'Dark';
     btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
     try { localStorage.setItem('xt44-theme', theme); } catch (e) {}

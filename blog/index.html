@@ -126,12 +126,47 @@ html[data-theme="dark"] .xt44-switch-knob {
   transform: translateX(12px);
 }
 
+html[data-theme="dark"] #mobile-toggle,
+html[data-theme="dark"] .menu-toggle-open,
+html[data-theme="dark"] .menu-toggle-open .menu-toggle-icon,
+html[data-theme="dark"] .menu-toggle-open .kadence-menu-svg {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] .menu-toggle-open .kadence-menu-svg,
+html[data-theme="dark"] .menu-toggle-open .kadence-menu-svg path {
+  fill: #f1f5f9 !important;
+  stroke: #f1f5f9 !important;
+}
+
 @media (max-width: 767px) {
   .theme-toggle-44xtools {
     top: 12px;
     right: 88px;
     height: 32px;
     padding: 0 9px;
+  }
+
+  #mobile-toggle,
+  .menu-toggle-open {
+    position: fixed !important;
+    top: 12px !important;
+    right: 12px !important;
+    z-index: 999998 !important;
+    box-sizing: border-box !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 32px !important;
+    margin: 0 !important;
+    padding: 6px !important;
+    justify-content: center !important;
+    border-radius: 8px !important;
+  }
+
+  html[data-theme="dark"] #mobile-toggle,
+  html[data-theme="dark"] .menu-toggle-open {
+    background: #111c2e !important;
+    border: 1px solid rgba(203, 213, 225, 0.35) !important;
   }
 }
 

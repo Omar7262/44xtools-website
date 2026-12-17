@@ -246,6 +246,11 @@ html[data-theme="dark"] .menu-toggle-open .kadence-menu-svg path {
     background: #111c2e !important;
     border: 1px solid rgba(203, 213, 225, 0.35) !important;
   }
+
+  body.showing-popup-drawer-from-right #mobile-toggle,
+  body.showing-popup-drawer-from-right .menu-toggle-open {
+    display: none !important;
+  }
 }
 
 html[data-theme="dark"] {
@@ -428,7 +433,16 @@ html[data-theme="dark"] .popup-drawer,
 html[data-theme="dark"] .popup-drawer .drawer-content,
 html[data-theme="dark"] .popup-drawer .drawer-inner,
 html[data-theme="dark"] .mobile-drawer-content {
+  background-color: #16233a !important;
+}
+
+html[data-theme="dark"] #mobile-drawer .drawer-overlay {
+  background-color: rgba(11, 18, 32, 0.1) !important;
+}
+
+html[data-theme="dark"] #mobile-drawer .menu-toggle-close {
   background-color: #111c2e !important;
+  border-radius: 8px !important;
 }
 
 html[data-theme="dark"] #mobile-drawer a,

@@ -83,6 +83,140 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <style id="wp-custom-css">
 :root { color-scheme: only light; }
 
+.theme-toggle-44xtools {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 999999;
+  min-width: 58px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid rgba(10, 31, 65, 0.25);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #0a1f41;
+  font: 600 12px/1 Rubik, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(10, 31, 65, 0.14);
+}
+
+html[data-theme="dark"] .theme-toggle-44xtools {
+  background: #111c2e;
+  color: #f1f5f9;
+  border-color: rgba(203, 213, 225, 0.35);
+}
+
+@media (max-width: 767px) {
+  .theme-toggle-44xtools {
+    top: 74px;
+    right: 10px;
+    height: 32px;
+    min-width: 54px;
+  }
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --global-palette9: #0b1220;
+  --global-palette8: #111c2e;
+  --global-palette7: #16233a;
+  --global-palette6: #94a3b8;
+  --global-palette5: #64748b;
+  --global-palette4: #cbd5e1;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .site,
+html[data-theme="dark"] .site.wp-site-blocks {
+  background-color: #0b1220 !important;
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .wp-block-group,
+html[data-theme="dark"] .has-white-background-color,
+html[data-theme="dark"] .kb-row-layout-wrap,
+html[data-theme="dark"] .kt-blocks-info-box-link-wrap,
+html[data-theme="dark"] .xt-nl-inner {
+  background-color: #111c2e !important;
+  background-image: none !important;
+}
+
+html[data-theme="dark"] .xt-nl-box {
+  background-color: #0e2a3f !important;
+  background-image: none !important;
+}
+
+html[data-theme="dark"] .site-main h1,
+html[data-theme="dark"] .site-main h2,
+html[data-theme="dark"] .site-main h3,
+html[data-theme="dark"] .site-main h4,
+html[data-theme="dark"] .site-main h5,
+html[data-theme="dark"] .site-main h6,
+html[data-theme="dark"] .site-main .wp-block-heading {
+  color: #f1f5f9 !important;
+}
+
+html[data-theme="dark"] body .kt-adv-heading3026_4ba64d-92 {
+  color: #6cb8ff !important;
+}
+
+html[data-theme="dark"] .site-main p,
+html[data-theme="dark"] .site-main li,
+html[data-theme="dark"] .site-main label,
+html[data-theme="dark"] .site-main figcaption,
+html[data-theme="dark"] .entry-content p,
+html[data-theme="dark"] .entry-content li,
+html[data-theme="dark"] .entry-content label {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .site-main a:not(.button):not(.wp-block-button__link):not(.wp-element-button):not(.kb-button):not(.xt-nl-btn),
+html[data-theme="dark"] .entry-content a:not(.button):not(.wp-block-button__link):not(.wp-element-button):not(.kb-button):not(.xt-nl-btn) {
+  color: #7dd3fc !important;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background-color: #0b1220 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] #masthead,
+html[data-theme="dark"] .site-header .site-container,
+html[data-theme="dark"] .site-header-row-container-inner {
+  background-color: #ffffff !important;
+}
+
+html[data-theme="dark"] .site-header a,
+html[data-theme="dark"] .site-header .site-title,
+html[data-theme="dark"] .site-header nav a,
+html[data-theme="dark"] .site-header .menu-link,
+html[data-theme="dark"] .site-header .header-menu-container a {
+  color: #0a1f41 !important;
+}
+
+html[data-theme="dark"] .kadence-column3026_7d11d3-74 > .kt-inside-inner-col {
+  background-color: #111c2e !important;
+}
+
+html[data-theme="dark"] body.page-id-2664 .entry-content h1,
+html[data-theme="dark"] body.page-id-2664 .entry-content h2,
+html[data-theme="dark"] body.page-id-2664 .entry-content h3,
+html[data-theme="dark"] body.page-id-2664 .entry-content h4,
+html[data-theme="dark"] body.page-id-2664 .entry-content h5,
+html[data-theme="dark"] body.page-id-2664 .entry-content h6,
+html[data-theme="dark"] body.page-id-2664 .entry-content .wp-block-heading {
+  color: #ffffff !important;
+}
+
 .kt-carousel-container-dotstyle-dark .splide__pagination__page {
   background-color: #ffffff !important;
 }
@@ -92,6 +226,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   opacity: 1 !important;
 }
 </style>
+<script id="xt44-theme-init">(function(){try{if(localStorage.getItem('xt44-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
 </head>
 
 <body class="wp-singular post-template-default single single-post postid-3202 single-format-standard wp-custom-logo wp-embed-responsive wp-theme-kadence footer-on-bottom hide-focus-outline link-style-standard content-title-style-above content-width-normal content-style-boxed content-vertical-padding-show transparent-header mobile-transparent-header">
@@ -553,5 +688,28 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 		} );
 	} )();
 	</script>
-	</body>
+	<script id="xt44-theme-toggle-js">
+(function(){
+  var btn = document.querySelector('.theme-toggle-44xtools');
+  if (!btn) {
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'theme-toggle-44xtools';
+    document.body.appendChild(btn);
+  }
+  function apply(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    btn.textContent = theme === 'dark' ? 'Light' : 'Dark';
+    btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    try { localStorage.setItem('xt44-theme', theme); } catch (e) {}
+  }
+  var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  apply(current);
+  btn.addEventListener('click', function () {
+    apply(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
 </html>

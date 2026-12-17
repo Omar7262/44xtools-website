@@ -221,6 +221,11 @@ html[data-theme="dark"] .site-main .wp-block-heading {
   color: #f1f5f9 !important;
 }
 
+html:not([data-theme="dark"]) .content-title-style-above .post-hero-section .entry-hero-container-inner,
+html:not([data-theme="dark"]) .post-hero-section .entry-hero-container-inner {
+  background-image: none !important;
+}
+
 html[data-theme="dark"] .content-title-style-above .post-hero-section .entry-hero-container-inner,
 html[data-theme="dark"] .post-hero-section .entry-hero-container-inner {
   background-color: #111c2e !important;
@@ -489,6 +494,16 @@ html[data-theme="dark"] .kt-carousel-container-dotstyle-dark .splide__pagination
   background-color: #f1f5f9 !important;
   border-color: #f1f5f9 !important;
   opacity: 1 !important;
+}
+
+.kb-gallery-type-carousel .splide__pagination {
+  position: static !important;
+  margin-top: 16px !important;
+  padding: 0 !important;
+}
+
+.kb-gallery-type-carousel .kt-blocks-carousel {
+  padding-bottom: 8px !important;
 }
 </style>
 <script id="xt44-theme-init">(function(){try{if(localStorage.getItem('xt44-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>

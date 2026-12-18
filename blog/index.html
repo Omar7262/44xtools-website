@@ -522,6 +522,22 @@ html[data-theme="dark"] .post-thumbnail .post-thumbnail-inner {
     grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
   }
 }
+@media (max-width: 767px) {
+  ul#archive-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  #archive-container .entry-title {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+  }
+  #archive-container .entry-meta {
+    display: none !important;
+  }
+  #archive-container .entry-content-wrap {
+    padding: 8px !important;
+  }
+}
 </style>
 <style id="xt44-header-clearance">
 body.transparent-header #masthead,
@@ -542,6 +558,27 @@ body.transparent-header #inner-wrap {
   body.mobile-transparent-header.home #inner-wrap {
     padding-top: 0;
   }
+}
+</style>
+<style id="xt44-theme-toggle-space">
+@media (min-width: 1025px) {
+  .theme-toggle-44xtools {
+    left: 300px !important;
+    right: auto !important;
+    top: 12px !important;
+  }
+}
+@media (max-width: 1024px) {
+  .theme-toggle-44xtools {
+    left: auto !important;
+    right: 65px !important;
+    top: 12px !important;
+  }
+}
+</style>
+<style id="xt44-theme-toggle-scroll">
+.theme-toggle-44xtools {
+  position: absolute !important;
 }
 </style>
 </head>

@@ -166,3 +166,38 @@
     init();
   }
 })();
+
+(function () {
+  'use strict';
+
+  function initBack() {
+    if (!document.body.classList.contains('single') || document.getElementById('xt44-post-back')) { return; }
+    if (!window.matchMedia || !window.matchMedia('(max-width: 767px)').matches) { return; }
+
+    var style = document.createElement('style');
+    style.id = 'xt44-post-back-css';
+    style.textContent = '#xt44-post-back{position:fixed;top:12px;left:8px;z-index:1000001;width:36px;height:32px;border:0;border-radius:8px;background:#fff;color:#0a1f41;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(10,31,65,.18)}' +
+      'html[data-theme="dark"] #xt44-post-back{background:#111c2e;color:#f1f5f9;box-shadow:0 2px 8px rgba(0,0,0,.35)}';
+    document.head.appendChild(style);
+
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.id = 'xt44-post-back';
+    button.setAttribute('aria-label', 'Back');
+    button.textContent = '←';
+    button.addEventListener('click', function () {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = '/blog/';
+      }
+    });
+    document.body.appendChild(button);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBack);
+  } else {
+    initBack();
+  }
+})();

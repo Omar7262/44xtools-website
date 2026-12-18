@@ -94,7 +94,7 @@
       if (reduceMotion || original.length < 2) { return; }
       function tick() {
         if (!paused) { next(); }
-        timer = window.setTimeout(tick, 1000);
+        timer = window.setTimeout(tick, 4000);
       }
       timer = window.setTimeout(tick, 0);
     }

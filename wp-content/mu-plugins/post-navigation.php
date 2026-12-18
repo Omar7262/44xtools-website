@@ -37,14 +37,14 @@ function xt44_post_nav_html( $post_id ) {
 	$html   = $style . '<nav class="xt44-post-nav' . $single . '" aria-label="Post navigation">';
 
 	if ( $previous ) {
-		$html .= '<a class="xt44-post-nav__item xt44-post-nav__prev" href="' . esc_url( get_permalink( $previous ) ) . '">' .
+		$html .= '<a class="xt44-post-nav__item xt44-post-nav__prev" href="' . esc_url( wp_make_link_relative( get_permalink( $previous ) ) ) . '">' .
 			'<span class="xt44-post-nav__label"><span aria-hidden="true">←</span> Previous Post</span>' .
 			'<span class="xt44-post-nav__title">' . esc_html( get_the_title( $previous ) ) . '</span>' .
 			'</a>';
 	}
 
 	if ( $next ) {
-		$html .= '<a class="xt44-post-nav__item xt44-post-nav__next" href="' . esc_url( get_permalink( $next ) ) . '">' .
+		$html .= '<a class="xt44-post-nav__item xt44-post-nav__next" href="' . esc_url( wp_make_link_relative( get_permalink( $next ) ) ) . '">' .
 			'<span class="xt44-post-nav__label">Next Post <span aria-hidden="true">→</span></span>' .
 			'<span class="xt44-post-nav__title">' . esc_html( get_the_title( $next ) ) . '</span>' .
 			'</a>';

@@ -503,6 +503,41 @@ html[data-theme="dark"] .kt-carousel-container-dotstyle-dark .splide__pagination
 }
 </style>
 <script id="xt44-theme-init">(function(){try{if(localStorage.getItem('xt44-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<style id="xt44-thumbnail-fit">
+.post-thumbnail .post-thumbnail-inner {
+  background-color: #f1f5f9;
+}
+.post-thumbnail .post-thumbnail-inner img.wp-post-image {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+html[data-theme="dark"] .post-thumbnail .post-thumbnail-inner {
+  background-color: #0b1220;
+}
+</style>
+<style id="xt44-header-clearance">
+body.transparent-header #masthead,
+body.mobile-transparent-header #masthead {
+  background-color: #ffffff !important;
+}
+html[data-theme="dark"] body.transparent-header #masthead,
+html[data-theme="dark"] body.mobile-transparent-header #masthead {
+  background-color: #111c2e !important;
+}
+body.transparent-header #inner-wrap {
+  padding-top: 111px;
+}
+@media (max-width: 1024px) {
+  body.mobile-transparent-header #inner-wrap {
+    padding-top: 111px;
+  }
+  body.mobile-transparent-header.home #inner-wrap {
+    padding-top: 0;
+  }
+}
+</style>
 </head>
 
 <body class="archive author author-omar44 author-1 wp-custom-logo wp-embed-responsive wp-theme-kadence hfeed footer-on-bottom hide-focus-outline link-style-standard content-title-style-above content-width-normal content-style-boxed content-vertical-padding-show non-transparent-header mobile-non-transparent-header xt44-static">

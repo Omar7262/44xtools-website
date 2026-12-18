@@ -506,6 +506,27 @@ html[data-theme="dark"] .kt-carousel-container-dotstyle-dark .splide__pagination
 }
 </style>
 <script id="xt44-theme-init">(function(){try{if(localStorage.getItem('xt44-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
+<style id="xt44-header-clearance">
+body.transparent-header #masthead,
+body.mobile-transparent-header #masthead {
+  background-color: #ffffff !important;
+}
+html[data-theme="dark"] body.transparent-header #masthead,
+html[data-theme="dark"] body.mobile-transparent-header #masthead {
+  background-color: #111c2e !important;
+}
+body.transparent-header #inner-wrap {
+  padding-top: 111px;
+}
+@media (max-width: 1024px) {
+  body.mobile-transparent-header #inner-wrap {
+    padding-top: 111px;
+  }
+  body.mobile-transparent-header.home #inner-wrap {
+    padding-top: 0;
+  }
+}
+</style>
 </head>
 
 <body class="wp-singular page-template-default page page-id-3197 wp-custom-logo wp-embed-responsive wp-theme-kadence footer-on-bottom hide-focus-outline link-style-standard content-title-style-above content-width-normal content-style-boxed content-vertical-padding-show transparent-header mobile-transparent-header xt44-static">

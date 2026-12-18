@@ -170,34 +170,77 @@
 (function () {
   'use strict';
 
-  function initBack() {
-    if (!document.body.classList.contains('single') || document.getElementById('xt44-post-back')) { return; }
+  function initPinned() {
+    if (!document.body.classList.contains('single') || document.getElementById('xt44-pinned-header')) { return; }
     if (!window.matchMedia || !window.matchMedia('(max-width: 767px)').matches) { return; }
 
     var style = document.createElement('style');
-    style.id = 'xt44-post-back-css';
-    style.textContent = '#xt44-post-back{position:fixed;top:12px;left:8px;z-index:1000001;width:36px;height:32px;border:0;border-radius:8px;background:#fff;color:#0a1f41;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 8px rgba(10,31,65,.18)}' +
-      'html[data-theme="dark"] #xt44-post-back{background:#111c2e;color:#f1f5f9;box-shadow:0 2px 8px rgba(0,0,0,.35)}';
+    style.id = 'xt44-pinned-header-css';
+    style.textContent = '#xt44-pinned-header{display:none}' +
+      '@media (max-width:767px){' +
+      'body.single #xt44-pinned-header{display:flex;position:fixed;top:0;left:0;right:0;height:56px;align-items:center;gap:8px;padding:0 12px;box-sizing:border-box;background:#fff;border-bottom:1px solid rgba(10,31,65,.12);z-index:1000002}' +
+      'html[data-theme="dark"] body.single #xt44-pinned-header{background:#111c2e;border-bottom-color:rgba(203,213,225,.15)}' +
+      'body.single #inner-wrap{padding-top:56px!important}' +
+      'body.single #mobile-header .site-header-upper-wrap{display:none!important}' +
+      '#xt44-pinned-header #xt44-post-back{position:static!important;top:auto!important;left:auto!important;width:36px;height:32px;margin:0 8px 0 0;flex:none;border:0;border-radius:8px;background:#f1f4f9;color:#0a1f41;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}' +
+      'html[data-theme="dark"] #xt44-pinned-header #xt44-post-back{background:#1e293b;color:#f1f5f9}' +
+      '#xt44-pinned-header .xt44-pinned-logo{display:flex;align-items:center;gap:7px;min-width:0;margin:0 8px 0 0;color:#0a1f41;text-decoration:none;font-weight:600;font-size:16px;line-height:1;white-space:nowrap}' +
+      'html[data-theme="dark"] #xt44-pinned-header .xt44-pinned-logo{color:#f1f5f9}' +
+      '#xt44-pinned-header .xt44-pinned-logo img{display:block;width:28px;height:auto;border-radius:4px}' +
+      '#xt44-pinned-header .xt44-pinned-right{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}' +
+      '#xt44-pinned-header #mobile-toggle,#xt44-pinned-header .theme-toggle-44xtools{position:static!important;top:auto!important;left:auto!important;right:auto!important;margin:0!important;flex:none}' +
+      '}' +
+      '@media (max-width:360px){#xt44-pinned-header .xt44-pinned-logo span{display:none}}';
     document.head.appendChild(style);
 
-    var button = document.createElement('button');
-    button.type = 'button';
-    button.id = 'xt44-post-back';
-    button.setAttribute('aria-label', 'Back');
-    button.textContent = '←';
-    button.addEventListener('click', function () {
+    var bar = document.createElement('div');
+    bar.id = 'xt44-pinned-header';
+
+    var back = document.createElement('button');
+    back.type = 'button';
+    back.id = 'xt44-post-back';
+    back.setAttribute('aria-label', 'Back');
+    back.textContent = '←';
+    back.addEventListener('click', function () {
       if (window.history.length > 1) {
         window.history.back();
       } else {
         window.location.href = '/blog/';
       }
     });
-    document.body.appendChild(button);
+
+    var brand = document.querySelector('#mobile-header .site-branding a.brand') || document.querySelector('#masthead .site-branding a.brand');
+    var logoImg = brand ? brand.querySelector('img') : null;
+    var titleNode = brand ? brand.querySelector('.site-title') : null;
+    var logo = document.createElement('a');
+    logo.className = 'xt44-pinned-logo';
+    logo.href = '/';
+    if (logoImg) {
+      var image = document.createElement('img');
+      image.src = logoImg.getAttribute('src');
+      image.alt = '';
+      logo.appendChild(image);
+    }
+    var title = document.createElement('span');
+    title.textContent = titleNode ? titleNode.textContent.trim() : '44xtools';
+    logo.appendChild(title);
+
+    var right = document.createElement('div');
+    right.className = 'xt44-pinned-right';
+    var theme = document.querySelector('.theme-toggle-44xtools');
+    var menu = document.querySelector('#mobile-toggle');
+    if (theme) { right.appendChild(theme); }
+    if (menu) { right.appendChild(menu); }
+
+    bar.appendChild(back);
+    bar.appendChild(logo);
+    bar.appendChild(right);
+    document.body.appendChild(bar);
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initBack);
+    document.addEventListener('DOMContentLoaded', initPinned);
   } else {
-    initBack();
+    initPinned();
   }
 })();

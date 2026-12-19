@@ -1,18 +1,13 @@
 (function () {
   'use strict';
   var subscribedKey = 'kb_newsletter_subscribed';
-  var dismissedKey = 'kb_newsletter_slide_dismissed';
 
   function isSubscribed() {
-    try { return window.localStorage.getItem(subscribedKey) === '1' || window.localStorage.getItem(dismissedKey) === '1'; } catch (e) { return false; }
+    try { return window.localStorage.getItem(subscribedKey) === '1'; } catch (e) { return false; }
   }
 
   function markSubscribed() {
     try { window.localStorage.setItem(subscribedKey, '1'); } catch (e) {}
-  }
-
-  function markDismissed() {
-    try { window.localStorage.setItem(dismissedKey, '1'); } catch (e) {}
   }
 
   function init() {
@@ -107,7 +102,6 @@
 
     slide.addEventListener('click', function (event) {
       if (event.target.closest && event.target.closest('[data-kb-newsletter-slide-close]')) {
-        markDismissed();
         hideSlide();
       }
     });

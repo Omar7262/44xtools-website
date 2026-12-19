@@ -1,13 +1,13 @@
 (function () {
   'use strict';
-  var dismissedKey = 'kb_newsletter_slide_dismissed';
+  var subscribedKey = 'kb_newsletter_subscribed';
 
-  function isDismissed() {
-    try { return window.localStorage.getItem(dismissedKey) === '1'; } catch (e) { return false; }
+  function isSubscribed() {
+    try { return window.localStorage.getItem(subscribedKey) === '1'; } catch (e) { return false; }
   }
 
-  function markDismissed() {
-    try { window.localStorage.setItem(dismissedKey, '1'); } catch (e) {}
+  function markSubscribed() {
+    try { window.localStorage.setItem(subscribedKey, '1'); } catch (e) {}
   }
 
   function init() {
@@ -77,13 +77,13 @@
     }
 
     function showSlide() {
-      if (isDismissed()) { return; }
+      if (isSubscribed()) { return; }
       slide.classList.add('is-visible');
       slide.setAttribute('aria-hidden', 'false');
     }
 
     function checkScroll() {
-      if (shown || isDismissed()) { return; }
+      if (shown || isSubscribed()) { return; }
       var doc = document.documentElement;
       var body = document.body;
       var scrollTop = window.pageYOffset || doc.scrollTop || body.scrollTop || 0;
@@ -102,7 +102,6 @@
 
     slide.addEventListener('click', function (event) {
       if (event.target.closest && event.target.closest('[data-kb-newsletter-slide-close]')) {
-        markDismissed();
         hideSlide();
       }
     });
@@ -111,7 +110,7 @@
     if (modalStatus && window.MutationObserver) {
       var modalObserver = new MutationObserver(function () {
         if (modalStatus.classList.contains('is-success')) {
-          markDismissed();
+          markSubscribed();
           hideSlide();
         }
       });
@@ -148,7 +147,7 @@
           emailInput.disabled = true;
           setStatus('success', 'Thank you!');
           submit.textContent = 'Subscribed';
-          markDismissed();
+          markSubscribed();
         } else {
           throw new Error('Submission failed');
         }

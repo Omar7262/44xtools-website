@@ -27,6 +27,7 @@
   }
 
   function setup(list, itemSelector) {
+    if (list.classList.contains('xt44-latest-carousel')) { return null; }
     var original = Array.prototype.slice.call(list.querySelectorAll(itemSelector));
     if (!original.length) { return null; }
 
@@ -74,8 +75,10 @@
     function next() {
       if (transitioning) { return; }
       transitioning = true;
+      var safety = window.setTimeout(function () { transitioning = false; }, 1800);
       var visibleItems = original.filter(function (item) { return item.style.display !== 'none'; });
       Promise.all(visibleItems.map(animateOut)).then(function () {
+        window.clearTimeout(safety);
         index = (index + 1) % original.length;
         render(true);
         transitioning = false;
@@ -93,16 +96,24 @@
       stop();
       if (reduceMotion || original.length < 2) { return; }
       function tick() {
-        if (!paused) { next(); }
-        timer = window.setTimeout(tick, 3000);
+        if (!paused && !document.hidden) { next(); }
+        timer = window.setTimeout(tick, 3200);
       }
-      timer = window.setTimeout(tick, 0);
+      timer = window.setTimeout(tick, 400);
     }
 
-    list.addEventListener('mouseenter', function () { paused = true; });
-    list.addEventListener('mouseleave', function () { paused = false; });
-    list.addEventListener('focusin', function () { paused = true; });
-    list.addEventListener('focusout', function () { paused = false; });
+    // Pause only for a real mouse hovering, never for touch taps (a tap used
+    // to leave the carousel paused forever via focusin).
+    list.addEventListener('pointerenter', function (event) {
+      if (!event.pointerType || event.pointerType === 'mouse') { paused = true; }
+    });
+    list.addEventListener('pointerleave', function (event) {
+      if (!event.pointerType || event.pointerType === 'mouse') { paused = false; }
+    });
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { stop(); } else { start(); }
+    });
 
     render();
     start();

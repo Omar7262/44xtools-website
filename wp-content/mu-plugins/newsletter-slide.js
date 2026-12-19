@@ -384,9 +384,16 @@
       if (!voiceInitialized) {
         voiceInitialized = true;
         var preferred = null;
+        // Prefer Brian, but only when it is a local voice: online voices can
+        // take several seconds to start speaking.
         list.forEach(function (v) {
-          if (!preferred && /^en-US/i.test(v.lang) && /Brian/i.test(v.name)) { preferred = v; }
+          if (!preferred && /^en-US/i.test(v.lang) && /Brian/i.test(v.name) && v.localService) { preferred = v; }
         });
+        if (!preferred) {
+          list.forEach(function (v) {
+            if (!preferred && /^en-US/i.test(v.lang) && v.localService) { preferred = v; }
+          });
+        }
         if (!preferred) {
           list.forEach(function (v) {
             if (!preferred && /^en-US/i.test(v.lang)) { preferred = v; }

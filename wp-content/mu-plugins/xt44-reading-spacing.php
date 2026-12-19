@@ -8,6 +8,7 @@ add_action( 'wp_head', function () {
 		'.wp-site-blocks .post-title h1,.post-hero-section .entry-title,.single-entry .entry-title{font-size:clamp(1.75rem, 3vw, 3rem) !important;line-height:1.15}' .
 		'</style>' . "\n";
 	echo '<style id="xt44-reading-spacing">' .
+		':root{color-scheme:only light}' .
 		'.entry-content{font-size:18px}' .
 		'.single-post .theme-toggle-44xtools{display:none !important}' .
 		'.entry-content p,.entry-summary p,.wp-block-paragraph{line-height:1.7;margin-bottom:1.5rem}' .
@@ -24,6 +25,7 @@ add_action( 'wp_head', function () {
 		'@media (max-width:768px){body{font-size:1.25rem !important;line-height:1.6 !important}}' .
 		'</style>' . "\n";
 	echo '<style id="xt44-light-text">' .
-		'html:not([data-theme=dark]) .site-main h1,html:not([data-theme=dark]) .site-main p{color:#111111 !important}' .
+		'html:not([data-theme=dark]) .site-main h1,html:not([data-theme=dark]) .site-main h2,html:not([data-theme=dark]) .site-main h3,html:not([data-theme=dark]) .site-main h4,html:not([data-theme=dark]) .site-main p,html:not([data-theme=dark]) .site-main li,html:not([data-theme=dark]) .site-main figcaption{color:#111111 !important;opacity:1 !important}' .
+		'html:not([data-theme=dark]) .entry-meta,html:not([data-theme=dark]) .entry-meta *{color:#475569 !important;opacity:1 !important}' .
 		'</style>' . "\n";
 }, 30 );

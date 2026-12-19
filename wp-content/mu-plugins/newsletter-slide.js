@@ -311,7 +311,8 @@
       '#xt44-tts label{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:#5b6676}',
       'html[data-theme="dark"] #xt44-tts label{color:#94a3b8}',
       '#xt44-tts select{height:28px;max-width:170px;padding:0 8px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#0a1f41;font-size:13px}',
-      'html[data-theme="dark"] #xt44-tts select{background:#0b1220;color:#f1f5f9;border-color:#475569}',
+      'html[data-theme="dark"] #xt44-tts select{background:#0b1220;color:#f1f5f9;border-color:#475569;color-scheme:dark}',
+      'html[data-theme="dark"] #xt44-tts select option{background-color:#0b1220;color:#f1f5f9}',
       '#xt44-tts .xt44-tts-progress{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:180px}',
       '#xt44-tts .xt44-tts-time{font-size:12px;font-weight:700;color:#64748b;min-width:36px;text-align:center}',
       '#xt44-tts input[type=range]{flex:1;min-width:80px;accent-color:#0284c7;cursor:pointer}',
@@ -370,10 +371,24 @@
       var voices = speechSynthesis.getVoices();
       if (!voices.length) { return; }
       var english = voices.filter(function (v) { return /^en/i.test(v.lang); });
-      var list = english.length ? english : voices;
-      // The first system voices are usually the old robotic ones; drop them
-      // when the device offers a larger list, but always keep some voices.
-      if (list.length > 8) { list = list.slice(7); }
+      var all = english.length ? english : voices;
+
+      var prefer = [
+        function (v) { return /Brian/i.test(v.name) && /Multilingual/i.test(v.name) && /Online/i.test(v.name); },
+        function (v) { return /Brian/i.test(v.name); },
+        function (v) { return /^en-US/i.test(v.lang) && v.localService; },
+        function (v) { return /^en/i.test(v.lang); }
+      ];
+      var preferred = null;
+      prefer.forEach(function (test) {
+        all.forEach(function (v) { if (!preferred && test(v)) { preferred = v; } });
+      });
+
+      // Drop the first system voices (usually the old robotic ones), but never
+      // drop the preferred voice.
+      var list = all.length > 8 ? all.slice(7) : all;
+      if (preferred && list.indexOf(preferred) === -1) { list = [preferred].concat(list); }
+
       voiceSelect.innerHTML = '';
       list.forEach(function (v) {
         var option = document.createElement('option');
@@ -383,22 +398,6 @@
       });
       if (!voiceInitialized) {
         voiceInitialized = true;
-        var preferred = null;
-        // Prefer Brian, but only when it is a local voice: online voices can
-        // take several seconds to start speaking.
-        list.forEach(function (v) {
-          if (!preferred && /^en-US/i.test(v.lang) && /Brian/i.test(v.name) && v.localService) { preferred = v; }
-        });
-        if (!preferred) {
-          list.forEach(function (v) {
-            if (!preferred && /^en-US/i.test(v.lang) && v.localService) { preferred = v; }
-          });
-        }
-        if (!preferred) {
-          list.forEach(function (v) {
-            if (!preferred && /^en-US/i.test(v.lang)) { preferred = v; }
-          });
-        }
         if (preferred) { voiceSelect.value = preferred.name; }
       }
     }

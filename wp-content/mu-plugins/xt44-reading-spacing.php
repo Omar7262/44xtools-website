@@ -12,7 +12,7 @@ add_action( 'wp_head', function () {
 		'.single-post .theme-toggle-44xtools{display:none !important}' .
 		'.entry-content p,.entry-summary p,.wp-block-paragraph{line-height:1.7;margin-bottom:1.5rem}' .
 		'.post-navigation,.navigation.post-navigation,.post-navigation .nav-links,.post-navigation .nav-previous,.post-navigation .nav-next{display:none !important}' .
-		'.single-post .post-navigation,.single-post .nav,.single-post .nav-links,.single-post .nav-previous,.single-post .nav-next,.single-post p a{display:none !important}' .
+		'.single-post .post-navigation,.single-post .nav-previous,.single-post .nav-next{display:none !important}' .
 		'.xt-newsletter-cta{margin-top:72px !important}' .
 		'.entry-content .wp-block-table,.entry-content figure.wp-block-table{overflow-x:auto;max-width:100%;margin:1.5rem 0}' .
 		'.entry-content table{max-width:100%}' .
@@ -20,5 +20,8 @@ add_action( 'wp_head', function () {
 		'</style>' . "\n";
 	echo '<style id="xt44-mobile-type">' .
 		'@media (max-width:768px){body{font-size:1.25rem !important;line-height:1.6 !important}}' .
+		'</style>' . "\n";
+	echo '<style id="xt44-light-text">' .
+		'html:not([data-theme=dark]) .site-main h1,html:not([data-theme=dark]) .site-main p{color:#111111 !important}' .
 		'</style>' . "\n";
 }, 30 );

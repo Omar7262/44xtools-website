@@ -184,8 +184,36 @@
   'use strict';
 
   function initPinned() {
-    if (document.getElementById('xt44-pinned-header')) { return; }
-    if (!window.matchMedia || !window.matchMedia('(max-width: 767px)').matches) { return; }
+    var isMobile = !window.matchMedia || window.matchMedia('(max-width: 767px)').matches;
+    var isPost = document.body.classList.contains('single');
+
+    if (isPost && !document.getElementById('xt44-post-back')) {
+      var backStyle = document.createElement('style');
+      backStyle.id = 'xt44-post-back-css';
+      backStyle.textContent =
+        '#xt44-post-back{position:fixed;top:128px;left:24px;z-index:999;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:#0a1f41;font-weight:600;font-size:14px;line-height:1;box-shadow:0 4px 16px rgba(10,31,65,.16);cursor:pointer}' +
+        '#xt44-post-back svg{width:16px;height:16px;flex:none}' +
+        'html[data-theme="dark"] #xt44-post-back{background:#111c2e;color:#f1f5f9}' +
+        '@media (max-width:767px){#xt44-post-back{top:12px;left:8px;width:36px;height:32px;padding:0;justify-content:center;border-radius:8px}#xt44-post-back .xt44-back-label{display:none}}';
+      document.head.appendChild(backStyle);
+
+      var back = document.createElement('button');
+      back.type = 'button';
+      back.id = 'xt44-post-back';
+      back.setAttribute('aria-label', 'Back');
+      back.innerHTML =
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span class="xt44-back-label">Back</span>';
+      back.addEventListener('click', function () {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = '/blog/';
+        }
+      });
+      document.body.appendChild(back);
+    }
+
+    if (!isMobile || document.getElementById('xt44-pinned-header')) { return; }
     document.body.classList.add('xt44-has-pinned-header');
 
     var style = document.createElement('style');
@@ -215,21 +243,9 @@
     var bar = document.createElement('div');
     bar.id = 'xt44-pinned-header';
 
-    var isPost = document.body.classList.contains('single');
     if (isPost) {
-      var back = document.createElement('button');
-      back.type = 'button';
-      back.id = 'xt44-post-back';
-      back.setAttribute('aria-label', 'Back');
-      back.textContent = 'â†';
-      back.addEventListener('click', function () {
-        if (window.history.length > 1) {
-          window.history.back();
-        } else {
-          window.location.href = '/blog/';
-        }
-      });
-      bar.appendChild(back);
+      var backEl = document.getElementById('xt44-post-back');
+      if (backEl) { bar.appendChild(backEl); }
     }
 
     var brand = document.querySelector('#mobile-header .site-branding a.brand') || document.querySelector('#masthead .site-branding a.brand');

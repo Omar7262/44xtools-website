@@ -1,4 +1,4 @@
-﻿param([switch]$SkipExport)
+param([switch]$SkipExport)
 $ErrorActionPreference='Continue'
 $php   = "C:\Users\omars\AppData\Roaming\Local\lightning-services\php-8.2.29+0\bin\win64\php.exe"
 $ini   = "C:\Users\omars\AppData\Roaming\Local\run\KOjCMWTF8\conf\php"
@@ -36,7 +36,7 @@ require 'C:/Users/omars/Local Sites/10xtools/app/public/wp-load.php';
 echo \$p->is_export_active()?'active':'done';
 "@
     $rtmp=Join-Path $env:TEMP 'ss-runner.php'; Set-Content -Path $rtmp -Value $runner -Encoding UTF8
-    $deadline=(Get-Date).AddMinutes(30)
+    $deadline=(Get-Date).AddMinutes(120)
     while((Get-Date) -lt $deadline){
       try { Invoke-WebRequest -Uri 'http://10xtools.local/wp-cron.php?doing_wp_cron' -UseBasicParsing -TimeoutSec 30 | Out-Null } catch {}
       $state = (& $php -c $ini $rtmp 2>$null | Out-String).Trim()

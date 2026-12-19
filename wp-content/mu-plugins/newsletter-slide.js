@@ -374,6 +374,7 @@
       var all = english.length ? english : voices;
 
       var prefer = [
+        function (v) { return /Ava/i.test(v.name) && /Multilingual/i.test(v.name); },
         function (v) { return /Brian/i.test(v.name) && /Multilingual/i.test(v.name) && /Online/i.test(v.name); },
         function (v) { return /Brian/i.test(v.name); },
         function (v) { return /^en-US/i.test(v.lang) && v.localService; },
@@ -384,10 +385,16 @@
         all.forEach(function (v) { if (!preferred && test(v)) { preferred = v; } });
       });
 
-      // Drop the first system voices (usually the old robotic ones), but never
-      // drop the preferred voice.
-      var list = all.length > 8 ? all.slice(7) : all;
-      if (preferred && list.indexOf(preferred) === -1) { list = [preferred].concat(list); }
+      // Keep every available voice, but show the best ones first.
+      var score = function (v) {
+        if (v === preferred) { return 100; }
+        var s = 0;
+        if (/Multilingual/i.test(v.name)) { s += 5; }
+        if (/Online|Natural|Neural|Enhanced|Premium/i.test(v.name)) { s += 4; }
+        if (v.localService) { s += 1; }
+        return s;
+      };
+      var list = all.slice().sort(function (a, b) { return score(b) - score(a); });
 
       voiceSelect.innerHTML = '';
       list.forEach(function (v) {

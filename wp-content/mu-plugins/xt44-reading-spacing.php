@@ -16,6 +16,8 @@ add_action( 'wp_head', function () {
 		'.xt-newsletter-cta{margin-top:72px !important}' .
 		'.entry-content .wp-block-table,.entry-content figure.wp-block-table{overflow-x:auto;max-width:100%;margin:1.5rem 0}' .
 		'.entry-content table{max-width:100%}' .
+		'.entry-content video,.entry-content .wp-block-video video{max-width:100%;height:auto;display:block;border-radius:8px}' .
+		'.entry-content figure.wp-block-video{max-width:100%}' .
 		'@media (max-width:767px){.xt-newsletter-cta{margin-top:56px !important}}' .
 		'</style>' . "\n";
 	echo '<style id="xt44-mobile-type">' .

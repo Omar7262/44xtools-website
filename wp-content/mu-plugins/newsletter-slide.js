@@ -374,7 +374,7 @@
       var all = english.length ? english : voices;
 
       var prefer = [
-        function (v) { return /Ava/i.test(v.name) && /Multilingual/i.test(v.name); },
+        function (v) { return /Ava/i.test(v.name); },
         function (v) { return /Brian/i.test(v.name) && /Multilingual/i.test(v.name) && /Online/i.test(v.name); },
         function (v) { return /Brian/i.test(v.name); },
         function (v) { return /^en-US/i.test(v.lang) && v.localService; },

@@ -1,17 +1,51 @@
 <?php
+/**
+ * Return the adjacent published post for a target post.
+ *
+ * Compares by (post_date, ID) so posts published in the same second are
+ * still ordered deterministically, and never relies on the global $post.
+ *
+ * @param WP_Post $target Post to look around.
+ * @param bool    $newer  True for the newer neighbour, false for the older one.
+ * @return WP_Post|null
+ */
+function xt44_adjacent_post( $target, $newer ) {
+	global $wpdb;
+
+	if ( ! $target || 'post' !== $target->post_type ) {
+		return null;
+	}
+
+	$operator = $newer ? '>' : '<';
+	$order    = $newer ? 'ASC' : 'DESC';
+
+	$sql = $wpdb->prepare(
+		"SELECT ID FROM {$wpdb->posts}
+		 WHERE post_type = 'post' AND post_status = 'publish'
+		   AND ( post_date {$operator} %s OR ( post_date = %s AND ID {$operator} %d ) )
+		 ORDER BY post_date {$order}, ID {$order}
+		 LIMIT 1",
+		$target->post_date,
+		$target->post_date,
+		$target->ID
+	);
+
+	$adjacent_id = (int) $wpdb->get_var( $sql );
+
+	return $adjacent_id ? get_post( $adjacent_id ) : null;
+}
+
 function xt44_post_nav_html( $post_id ) {
-	global $post;
 
 	$target = get_post( $post_id );
 	if ( ! $target || 'post' !== $target->post_type ) {
 		return '';
 	}
 
-	$original = $post;
-	$post     = $target;
-	$previous = get_previous_post();
-	$next     = get_next_post();
-	$post     = $original;
+	// Query each direction independently so one missing neighbour never
+	// suppresses the other.
+	$previous = xt44_adjacent_post( $target, false );
+	$next     = xt44_adjacent_post( $target, true );
 
 	if ( ! $previous && ! $next ) {
 		return '';
@@ -61,4 +95,11 @@ add_filter( 'the_content', function ( $content ) {
 		return $content;
 	}
 	return $content . xt44_post_nav_html( get_the_ID() );
+}, 20 );
+
+// Hide Kadence's built-in post navigation so it never renders a duplicate
+// block below the xt44 navigation.
+add_filter( 'kadence_post_layout', function ( $layout ) {
+	$layout['navigation'] = 'hide';
+	return $layout;
 }, 20 );

@@ -282,10 +282,122 @@
 (function () {
   'use strict';
 
+  function formatClock(seconds) {
+    if (!isFinite(seconds) || seconds < 0) { seconds = 0; }
+    var m = Math.floor(seconds / 60);
+    var s = Math.round(seconds % 60);
+    if (s === 60) { m++; s = 0; }
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  function initAudioPlayer(content, src) {
+    var style = document.createElement('style');
+    style.id = 'xt44-tts-audio-css';
+    style.textContent =
+      '#xt44-tts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 22px;padding:8px 10px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc;font-size:13px;line-height:1}' +
+      'html[data-theme="dark"] #xt44-tts{background:#111c2e;border-color:#334155}' +
+      '#xt44-tts .xt44-tts-circle{position:relative;width:38px;height:38px;border-radius:50%;padding:0;display:inline-flex;align-items:center;justify-content:center;background:#0284c7;color:#fff;border:0;cursor:pointer;flex:none}' +
+      '#xt44-tts .xt44-tts-circle:hover{background:#0369a1}' +
+      '#xt44-tts .xt44-tts-circle svg{width:16px;height:16px}' +
+      '#xt44-tts .xt44-tts-ring{position:absolute;inset:-3px;border-radius:50%;border:2px solid transparent;border-top-color:#38bdf8;border-right-color:#38bdf8;opacity:0}' +
+      '#xt44-tts .xt44-tts-circle.is-speaking .xt44-tts-ring{opacity:1;animation:xt44TtsSpin 1s linear infinite}' +
+      '#xt44-tts .xt44-tts-circle.is-speaking .xt44-tts-icon-play{display:none}' +
+      '#xt44-tts .xt44-tts-circle:not(.is-speaking) .xt44-tts-icon-pause{display:none}' +
+      '@keyframes xt44TtsSpin{to{transform:rotate(360deg)}}' +
+      '#xt44-tts button.xt44-tts-stop{height:28px;padding:0 10px;border:0;border-radius:8px;background:#e8eef7;color:#0a1f41;font-weight:700;cursor:pointer}' +
+      '#xt44-tts label{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:#5b6676}' +
+      'html[data-theme="dark"] #xt44-tts label{color:#94a3b8}' +
+      '#xt44-tts select{height:28px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;color:#0a1f41;font-size:13px}' +
+      'html[data-theme="dark"] #xt44-tts select{background:#0b1220;color:#f1f5f9;border-color:#475569;color-scheme:dark}' +
+      'html[data-theme="dark"] #xt44-tts select option{background-color:#0b1220;color:#f1f5f9}' +
+      '#xt44-tts .xt44-tts-progress{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:180px}' +
+      '#xt44-tts .xt44-tts-time{font-size:12px;font-weight:700;color:#64748b;min-width:36px;text-align:center}' +
+      '#xt44-tts input[type=range]{flex:1;min-width:80px;accent-color:#0284c7}';
+    document.head.appendChild(style);
+
+    var bar = document.createElement('div');
+    bar.id = 'xt44-tts';
+    bar.setAttribute('aria-label', 'Listen to this article');
+    bar.innerHTML =
+      '<button type="button" id="xt44-tts-play" class="xt44-tts-circle" aria-label="Play">' +
+      '<span class="xt44-tts-ring" aria-hidden="true"></span>' +
+      '<svg class="xt44-tts-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' +
+      '<svg class="xt44-tts-icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>' +
+      '</button>' +
+      '<button type="button" class="xt44-tts-stop" id="xt44-tts-stop">Stop</button>' +
+      '<label>Speed <select id="xt44-tts-rate" aria-label="Speed">' +
+      '<option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option><option value="1.5">1.5x</option><option value="2">2x</option>' +
+      '</select></label>' +
+      '<div class="xt44-tts-progress">' +
+      '<span class="xt44-tts-time" id="xt44-tts-elapsed">0:00</span>' +
+      '<input type="range" id="xt44-tts-seek" min="0" max="1000" value="0" step="1" aria-label="Seek">' +
+      '<span class="xt44-tts-time" id="xt44-tts-total">0:00</span>' +
+      '</div>';
+    content.insertBefore(bar, content.firstChild);
+
+    var audio = new Audio(src);
+    audio.preload = 'metadata';
+    var playBtn = document.getElementById('xt44-tts-play');
+    var stopBtn = document.getElementById('xt44-tts-stop');
+    var rateSelect = document.getElementById('xt44-tts-rate');
+    var seek = document.getElementById('xt44-tts-seek');
+    var elapsedEl = document.getElementById('xt44-tts-elapsed');
+    var totalEl = document.getElementById('xt44-tts-total');
+
+    function sync() {
+      if (!isFinite(audio.duration)) { return; }
+      seek.value = String(Math.round((audio.currentTime / audio.duration) * 1000));
+      elapsedEl.textContent = formatClock(audio.currentTime);
+      totalEl.textContent = formatClock(audio.duration);
+    }
+
+    audio.addEventListener('loadedmetadata', sync);
+    audio.addEventListener('timeupdate', sync);
+    audio.addEventListener('ended', function () {
+      playBtn.classList.remove('is-speaking');
+      seek.value = '0';
+      elapsedEl.textContent = '0:00';
+    });
+
+    playBtn.addEventListener('click', function () {
+      if (audio.paused) {
+        audio.play();
+        playBtn.classList.add('is-speaking');
+      } else {
+        audio.pause();
+        playBtn.classList.remove('is-speaking');
+      }
+    });
+
+    stopBtn.addEventListener('click', function () {
+      audio.pause();
+      audio.currentTime = 0;
+      playBtn.classList.remove('is-speaking');
+      sync();
+    });
+
+    seek.addEventListener('input', function () {
+      if (isFinite(audio.duration)) {
+        audio.currentTime = audio.duration * (parseInt(seek.value, 10) / 1000);
+      }
+    });
+
+    rateSelect.addEventListener('change', function () {
+      audio.playbackRate = parseFloat(rateSelect.value) || 1;
+    });
+  }
+
   function initTTS() {
-    if (!window.speechSynthesis || !document.body.classList.contains('single-post')) { return; }
+    if (!document.body.classList.contains('single-post')) { return; }
     var content = document.querySelector('.entry-content.single-content');
     if (!content || document.getElementById('xt44-tts')) { return; }
+
+    var audioLink = document.querySelector('link[rel="xt44-audio"]');
+    if (audioLink && window.Audio) {
+      initAudioPlayer(content, audioLink.getAttribute('href'));
+      return;
+    }
+    if (!window.speechSynthesis) { return; }
 
     var style = document.createElement('style');
     style.id = 'xt44-tts-css';
@@ -377,6 +489,7 @@
         function (v) { return /Ava/i.test(v.name); },
         function (v) { return /Brian/i.test(v.name) && /Multilingual/i.test(v.name) && /Online/i.test(v.name); },
         function (v) { return /Brian/i.test(v.name); },
+        function (v) { return /^en/i.test(v.lang) && /Natural|Neural|Enhanced|Premium|Online/i.test(v.name); },
         function (v) { return /^en-US/i.test(v.lang) && v.localService; },
         function (v) { return /^en/i.test(v.lang); }
       ];

@@ -12,6 +12,15 @@ if(Test-Path $lock){ exit 0 }
 New-Item -ItemType File -Path $lock -Force | Out-Null
 try {
   if(-not $SkipExport){
+    $reset=@'
+<?php
+require 'C:/Users/omars/Local Sites/10xtools/app/public/wp-load.php';
+$o=get_option('simply-static');
+$o['archive_start_time']=''; $o['archive_end_time']=''; $o['archive_name']=''; $o['archive_deploy_id']=''; $o['archive_status_messages']=array();
+update_option('simply-static',$o);
+'@
+    $rstmp=Join-Path $env:TEMP 'ss-reset.php'; Set-Content -Path $rstmp -Value $reset -Encoding UTF8
+    & $php -c $ini $rstmp 2>$null | Out-Null
     $cfg = @"
 <?php
 define('WP_USE_THEMES', false);
